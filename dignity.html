@@ -1,0 +1,238 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Dignity at the Table</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Rubik:wght@500;600;700&family=Nunito+Sans:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE warm, plain, encouraging, written for teen and college volunteers
+IDEA a pocket shift card a volunteer pulls out before a distribution
+PICTURE a drawn distribution table with kits and a welcome sign
+COLOUR sunflower field, deep indigo ink, tomato accent
+TYPE Rubik headings, Nunito Sans body. LAYOUT one phone-width column, one step per screen */
+:root{color-scheme:light dark;--bg:light-dark(#fff,#15142e);--ink:light-dark(#1d1b4b,#f3f1ff);--soft:light-dark(#55537a,#bdbadf);--sun:light-dark(#ffc83d,#e6ad22);--sunbg:light-dark(#fff4d1,#2a2648);--tom:light-dark(#c9341d,#ff8466);--card:light-dark(#f5f4fb,#211f42);--line:light-dark(#d9d6ea,#3a375f);--ok:light-dark(#1d6f46,#6fdca4);--okbg:light-dark(#e2f4ea,#16352a);--mid:light-dark(#8a5a00,#ffcf6b);--midbg:light-dark(#fff1d6,#3a2f14);--no:light-dark(#a8261d,#ff9a90);--nobg:light-dark(#fdeceb,#3c1d24)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.55 "Nunito Sans",system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:Rubik,system-ui,sans-serif;line-height:1.1;text-wrap:balance;margin:0 0 .4em}
+h1{font-size:clamp(32px,8vw,44px);font-weight:700}h2{font-size:26px;font-weight:600}h3{font-size:19px;font-weight:600}
+p{margin:0 0 1em}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style></head><body>
+<style>
+.top{background:var(--sun);color:#1d1b4b;padding:14px max(5vw,16px) 12px}
+.top .in{max-width:560px;margin:0 auto;display:flex;align-items:center;gap:12px;justify-content:space-between}
+.brand{font:600 15px Rubik,sans-serif}.time{font-size:14px;font-weight:700}
+.bar{max-width:560px;margin:10px auto 0;height:8px;border-radius:8px;background:#1d1b4b22;overflow:hidden}
+.bar i{display:block;height:100%;width:0;background:#1d1b4b;transition:width .4s}
+main{max-width:560px;margin:0 auto;padding:24px max(5vw,16px) 40px}
+.fade{animation:f .35s ease}@keyframes f{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+.kick{font-weight:700;color:var(--tom);font-size:15px;margin-bottom:6px}
+.obj{background:var(--sunbg);border-radius:14px;padding:14px 16px;margin:16px 0}
+.obj b{display:block;font:600 15px Rubik,sans-serif;margin-bottom:2px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:16px;margin:12px 0}
+.pic{width:100%;height:auto;display:block;border-radius:18px;margin:4px 0 18px}
+.btn{font:600 17px Rubik,sans-serif;min-height:48px;padding:12px 20px;border-radius:12px;border:2px solid var(--ink);background:var(--ink);color:var(--bg);cursor:pointer}
+.btn.ghost{background:transparent;color:var(--ink)}
+.btn:disabled{opacity:.35;cursor:not-allowed}
+.nav{display:flex;gap:10px;justify-content:space-between;margin-top:24px}
+button:focus-visible,input:focus-visible,textarea:focus-visible,label:focus-within{outline:3px solid var(--tom);outline-offset:2px}
+.opt{display:flex;gap:12px;align-items:flex-start;width:100%;text-align:left;font:inherit;color:inherit;background:var(--card);border:2px solid var(--line);border-radius:14px;padding:14px;margin:10px 0;cursor:pointer;min-height:48px}
+.opt[aria-pressed=true],.opt.sel{border-color:var(--ink)}
+.opt .k{flex:none;width:28px;height:28px;border-radius:50%;background:var(--sun);color:#1d1b4b;font:600 15px/28px Rubik,sans-serif;text-align:center}
+.rate{display:flex;gap:8px;flex-wrap:wrap;margin:8px 0 4px}
+.rate button{flex:1 1 44px;min-height:48px;font:600 18px Rubik,sans-serif;border-radius:12px;border:2px solid var(--line);background:var(--card);color:var(--ink);cursor:pointer}
+.rate button[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.ends{display:flex;justify-content:space-between;font-size:13px;color:var(--soft)}
+label.f{display:block;font-weight:700;margin:16px 0 6px}
+input[type=text],textarea{width:100%;font:16px "Nunito Sans",sans-serif;padding:12px;border-radius:12px;border:2px solid var(--line);background:var(--bg);color:var(--ink)}
+textarea{min-height:92px;resize:vertical}
+.note{font-size:14px;color:var(--soft)}
+.ph{border:2px solid var(--sun);border-radius:16px;padding:16px;margin:16px 0}.chips{display:flex;flex-wrap:wrap;gap:8px;margin:8px 0 12px}.chips button{min-height:44px;padding:8px 14px;border-radius:22px;border:2px solid var(--line);background:var(--card);color:var(--ink);font:600 15px Rubik,sans-serif;cursor:pointer}.chips button[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}.ph dl{margin:0;display:grid;gap:12px}.ph dt{font-size:13px;font-weight:700;color:var(--soft)}.ph dd{margin:0;font:600 22px/1.3 Rubik,'Noto Sans',sans-serif}.ph dd.pr{font:14px 'Nunito Sans',sans-serif;color:var(--soft)}.aq{margin:4px 0 0;padding-left:20px;font-size:16px}.steps{margin:0;padding-left:22px;display:grid;gap:8px}.steps b{display:block;font-family:Rubik,sans-serif}.steps span{font-size:16px}.sw{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:6px 12px;font-size:15px}.sw .h{font:600 13px Rubik,sans-serif;color:var(--soft)}.sw .x{color:var(--no)}.sw .y{font-weight:700;color:var(--ok)}.pk{border:1px solid var(--line);border-radius:14px;margin:8px 0;padding:0 14px}.pk summary{min-height:48px;display:flex;align-items:center;font:600 16px Rubik,sans-serif;cursor:pointer}.pk .ph{border:0;padding:0 0 14px;margin:0}
+.do{list-style:none;padding:0;margin:12px 0 16px;display:grid;gap:8px}.do li{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:12px;padding:10px 0;border-bottom:1px solid var(--line);font-size:16px}.do li span{color:var(--soft);font-size:14px;white-space:nowrap}
+
+</style>
+<header class="top"><div class="in"><span class="brand">Bridge2Care · Volunteer 101</span><span class="time" id="time">About 6 min</span></div><div class="bar" aria-hidden="true"><i id="prog"></i></div></header>
+<main id="app" aria-live="polite"><h1>Dignity at the Table</h1><p>Loading…</p></main>
+<style>
+.moves{display:grid;gap:12px;margin:12px 0}
+.move{display:grid;grid-template-columns:52px minmax(0,1fr);gap:14px;align-items:start;background:var(--card);border-radius:16px;padding:14px;border:1px solid var(--line)}
+.move svg{width:52px;height:52px}
+.move p{margin:0;font-size:16px}
+.hub{display:grid;gap:12px;margin-top:12px}
+.sc{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;gap:10px;text-align:left;font:inherit;color:inherit;background:var(--card);border:2px solid var(--line);border-radius:16px;padding:16px;cursor:pointer;min-height:64px}
+.sc small{display:block;color:var(--soft);font-size:14px}
+.tag{font:600 13px Rubik,sans-serif;padding:4px 10px;border-radius:20px;background:var(--sunbg);white-space:nowrap}
+.tag.done{background:var(--okbg);color:var(--ok)}
+.story{border-left:5px solid var(--sun);padding:4px 0 4px 14px;margin:12px 0 16px;font-size:18px}
+.fb{border-radius:14px;padding:14px 16px;margin:12px 0}
+.fb b{font-family:Rubik,sans-serif}
+.fb.best{background:var(--okbg);color:var(--ok)}.fb.mid{background:var(--midbg);color:var(--mid)}.fb.no{background:var(--nobg);color:var(--no)}
+.fb p{color:var(--ink);margin:.3em 0 0}
+.tally{display:flex;gap:8px;align-items:center;font-weight:700;margin:4px 0 8px}
+.dot{width:16px;height:16px;border-radius:50%;border:2px solid var(--ink)}.dot.on{background:var(--ink)}
+.shift{background:var(--sun);color:#1d1b4b;border-radius:20px;padding:20px;margin:16px 0}
+.shift h3{margin-bottom:12px}.shift dl{margin:0;display:grid;gap:10px}.shift dt{font:600 13px Rubik,sans-serif;opacity:.75}.shift dd{margin:0;font-weight:700}
+.cmp{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:8px 12px;align-items:center;margin:12px 0;font-size:15px}
+.cmp .m{height:12px;border-radius:6px;background:var(--line);overflow:hidden}.cmp .m i{display:block;height:100%;background:var(--ink)}
+</style>
+<footer class="note" style="max-width:560px;margin:0 auto;padding:0 max(5vw,16px) 32px">Bridge2Care is a case-study organization. Families, sites and procedures shown here are illustrative examples for this training.</footer>
+<script>
+{
+const S={step:0,goal:'',goalOther:'',pre:0,post:0,ans:{},first:{},tries:{},cur:null,hard:'',line:'',lang:'es'};
+const store={get(){try{return JSON.parse(localStorage.getItem('b2c-dignity')||'null')}catch(e){return null}},set(v){try{localStorage.setItem('b2c-dignity',JSON.stringify(v))}catch(e){}}};
+const app=document.getElementById('app'),prog=document.getElementById('prog'),time=document.getElementById('time');
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const GOALS=['Greet every family like a neighbor','Offer a choice whenever I can','Keep any talk about needs quiet and private'];
+const GMAP={'Greet every family like a neighbor':'lang','Offer a choice whenever I can':'swap','Keep any talk about needs quiet and private':'joke'};
+const SC=[
+{id:'swap',m:'Offer a choice',title:'The quiet swap',sub:'A dad asks about an allergy',
+ story:'A dad looks at the kit and says quietly, “My son can’t have peanuts. Is there anything else?”',
+ opts:[
+  {t:'“Sorry, every kit is the same.”',r:'no',h:'Not quite',f:'Following the kit list is not the same as serving the family. Most sites keep a few swap items for needs like this.'},
+  {t:'Turn and call across the room, “Does anyone have a no-peanut kit for this guy?”',r:'mid',h:'Close',f:'Getting help is right. Announcing his son’s needs to the whole line takes away his privacy.'},
+  {t:'“Thanks for telling me. Let me check our swap shelf, one minute.” If there is none, ask your lead quietly.',r:'best',h:'Dignity move',f:'You treated his question as normal, kept it private, and gave him a real choice.'}]},
+{id:'joke',m:'Protect privacy',title:'A joke in the line',sub:'Another volunteer says something careless',
+ story:'Another new volunteer laughs near the line, “Free food day, everybody’s here!” A mom waiting in line hears it.',
+ opts:[
+  {t:'Laugh along so things stay friendly.',r:'no',h:'Not quite',f:'Laughing tells the family the joke is okay. Families should never feel like the punchline.'},
+  {t:'Yell at the volunteer in front of everyone.',r:'mid',h:'Close',f:'Your instinct to stop it is right, but a public scene makes the moment bigger and more awkward for the family too.'},
+  {t:'Greet the mom warmly. Later, tell the volunteer privately, “Families can hear us. Let’s keep it about them.”',r:'best',h:'Dignity move',f:'You put the family first and kept her from feeling judged, then handled the problem without an audience.'}]},
+{id:'lang',m:'Welcome like a neighbor',title:'A different language',sub:'You don’t share a language',
+ story:'A grandmother arrives with two kids. She speaks Spanish, and you don’t.',
+ opts:[
+  {t:'Speak English more slowly and a little louder.',r:'no',h:'Not quite',f:'Louder is not clearer, and it can feel embarrassing in front of other people.'},
+  {t:'Hand her the kit without explaining anything, to keep the line moving.',r:'mid',h:'Close',f:'Fast, but she misses the swap shelf and the next pickup date. Speed should not cost a family information.'},
+  {t:'Smile, say “<span lang="es">¡Bienvenida!</span>”, point to the picture card at your table, and wave over a bilingual volunteer for questions.',r:'best',h:'Dignity move',f:'You welcomed her in her language, used the tools at your station, and got her a real answer.'}]}];
+const STEPS=['welcome','goal','moves','hub','reflect','card'];
+const pic=`<svg class="pic" viewBox="0 0 560 300" role="img" aria-label="Illustration of a distribution table with food kits and a welcome sign">
+<rect width="560" height="300" fill="#fff4d1"/><circle cx="470" cy="70" r="120" fill="#ffc83d"/>
+<rect x="40" y="58" width="180" height="70" rx="12" fill="#1d1b4b"/><text x="130" y="92" text-anchor="middle" fill="#ffc83d" font-family="Rubik,sans-serif" font-size="22" font-weight="600">Welcome</text><text x="130" y="116" text-anchor="middle" fill="#fff" font-family="Rubik,sans-serif" font-size="15">Bienvenidos</text>
+<rect x="125" y="128" width="10" height="70" fill="#1d1b4b"/>
+<g><rect x="250" y="120" width="86" height="96" rx="8" fill="#c9341d"/><rect x="250" y="120" width="86" height="18" fill="#a52a17"/><path d="M272 120q21-34 42 0" stroke="#a52a17" stroke-width="7" fill="none"/><rect x="262" y="104" width="22" height="30" rx="4" fill="#ffc83d"/><rect x="290" y="96" width="30" height="38" rx="4" fill="#fff"/></g>
+<g><rect x="356" y="130" width="80" height="86" rx="8" fill="#1d1b4b"/><rect x="356" y="130" width="80" height="16" fill="#2e2b6b"/><path d="M376 130q20-30 40 0" stroke="#2e2b6b" stroke-width="7" fill="none"/><circle cx="396" cy="178" r="14" fill="#ffc83d"/><path d="M389 178l5 5 9-10" stroke="#1d1b4b" stroke-width="3.5" fill="none" stroke-linecap="round"/></g>
+<g><rect x="452" y="146" width="62" height="70" rx="8" fill="#c9341d"/><rect x="464" y="126" width="16" height="26" rx="3" fill="#fff"/><rect x="484" y="132" width="18" height="20" rx="3" fill="#ffc83d"/></g>
+<rect x="0" y="216" width="560" height="22" fill="#1d1b4b"/><rect x="0" y="238" width="560" height="62" fill="#2e2b6b"/><rect x="30" y="238" width="14" height="62" fill="#1d1b4b"/><rect x="516" y="238" width="14" height="62" fill="#1d1b4b"/></svg>`;
+const icon=(n)=>({
+ welcome:'<svg viewBox="0 0 52 52" aria-hidden="true"><circle cx="26" cy="26" r="26" fill="#ffc83d"/><path d="M15 28q11 12 22 0" stroke="#1d1b4b" stroke-width="4" fill="none" stroke-linecap="round"/><circle cx="19" cy="20" r="3" fill="#1d1b4b"/><circle cx="33" cy="20" r="3" fill="#1d1b4b"/></svg>',
+ choice:'<svg viewBox="0 0 52 52" aria-hidden="true"><circle cx="26" cy="26" r="26" fill="#ffc83d"/><rect x="11" y="17" width="13" height="19" rx="3" fill="#c9341d"/><rect x="28" y="17" width="13" height="19" rx="3" fill="#1d1b4b"/></svg>',
+ privacy:'<svg viewBox="0 0 52 52" aria-hidden="true"><circle cx="26" cy="26" r="26" fill="#ffc83d"/><rect x="15" y="24" width="22" height="16" rx="3" fill="#1d1b4b"/><path d="M19 24v-5a7 7 0 0 1 14 0v5" stroke="#1d1b4b" stroke-width="4" fill="none"/></svg>'}[n]);
+const rate=(key,val)=>`<div class="rate" role="group" aria-label="Confidence from 1 to 5">${[1,2,3,4,5].map(n=>`<button type="button" data-rate="${key}" data-v="${n}" aria-pressed="${val===n}">${n}</button>`).join('')}</div><div class="ends"><span>Not sure yet</span><span>Very confident</span></div>`;
+const score=()=>SC.filter(s=>S.first[s.id]!==undefined&&s.opts[S.first[s.id]].r==='best').length;
+const done=()=>SC.every(s=>S.ans[s.id]!==undefined);
+const fm=()=>GMAP[S.goal]||'';
+const goalText=()=>S.goal==='other'?S.goalOther.trim():S.goal;
+function view(){
+ const st=STEPS[S.step];
+ if(st==='welcome')return `${pic}<div class="kick">Volunteer onboarding · Distribution table</div><h1>Dignity at the Table</h1>
+ <p>At distributions, volunteers greet families, hand out weekend kits, and answer questions. Small moments, such as how a request is handled or what is said within earshot of the line, decide whether a family feels respected. This lesson prepares you for those moments before your first shift.</p>
+ <h3>What you will do</h3><ol class="do"><li>Choose one focus for your next shift<span>1 min</span></li><li>Learn three dignity moves<span>1 min</span></li><li>Practice three situations from distribution days<span>3 min</span></li><li>Check your result and save your shift card<span>1 min</span></li></ol>
+ <div class="obj"><b>Learning objective</b>Given three common situations at a distribution site, you will choose the response that protects a family’s dignity and privacy in at least 2 of 3 situations.</div>
+ ${(()=>{const v=store.get();return v?`<div class="card"><b>Welcome back.</b><p style="margin:.3em 0">Your focus: ${esc(v.goal)}<br>Your greeting: “${esc(v.line)}”</p>${after(true)}</div>`:''})()}
+ <p class="note">Works on your phone. No login. What you type stays on this device.</p>
+ <div class="nav"><span></span><button class="btn" data-go="1">Start lesson</button></div>`;
+ if(st==='goal')return `<div class="kick">Step 1 of 5 · Set your goal</div><h2>What do you want to get better at?</h2>
+ <p>Pick one focus for this lesson and your next shift.</p>
+ ${GOALS.map(g=>`<button class="opt" type="button" data-goal="${esc(g)}" aria-pressed="${S.goal===g}"><span class="k">✓</span><span>${esc(g)}</span></button>`).join('')}
+ <button class="opt" type="button" data-goal="other" aria-pressed="${S.goal==='other'}"><span class="k">+</span><span>Write my own</span></button>
+ ${S.goal==='other'?`<label class="f" for="gother">My goal</label><input id="gother" type="text" maxlength="120" value="${esc(S.goalOther)}" placeholder="e.g. Learn three welcome phrases">`:''}
+ <label class="f">Right now, how confident are you talking with families at the table?</label>${rate('pre',S.pre)}
+ <p class="note" style="margin-top:14px">Your target: choose the dignity move in at least 2 of 3 practice moments. You’ll check your result at the end.</p>
+ <div class="nav"><button class="btn ghost" data-go="0">Back</button><button class="btn" data-go="2" ${goalText()&&S.pre?'':'disabled'}>Next</button></div>`;
+ if(st==='moves')return `<div class="kick">Step 2 of 5 · Learn</div><h2>Three dignity moves</h2>
+ <p>Use these at every table, every shift.</p>
+ <div class="moves">
+ <div class="move">${icon('welcome')}<div><h3>Welcome like a neighbor</h3><p>Smile, make eye contact, say hello. Never ask why someone is here or check if they “really” need help.</p></div></div>
+ <div class="move">${icon('choice')}<div><h3>Offer a choice</h3><p>Where you can, let families pick. “Rice or pasta today?”</p></div></div>
+ <div class="move">${icon('privacy')}<div><h3>Protect privacy</h3><p>Talk about needs quietly. Never comment on what people take or how they look.</p></div></div></div>
+ <div class="nav"><button class="btn ghost" data-go="1">Back</button><button class="btn" data-go="3">Practice</button></div>`;
+ if(st==='hub'&&S.cur)return scen(SC.find(s=>s.id===S.cur));
+ if(st==='hub')return `<div class="kick">Step 3 of 5 · Practice</div><h2>Three real moments</h2>
+ <p>Start with any one. Finish all three to move on.</p>
+ <div class="tally" aria-label="Dignity moves chosen">${SC.map(s=>`<span class="dot ${S.first[s.id]!==undefined&&s.opts[S.first[s.id]].r==='best'?'on':''}"></span>`).join('')}<span>${score()} of 3 dignity moves</span></div>
+ ${fm()?`<p class="note">Tip: start with the moment marked <b>Your focus</b>. It practices the move you chose.</p>`:''}
+ <div class="hub">${SC.map(s=>`<button class="sc" type="button" data-sc="${s.id}"><span><h3 style="margin:0">${s.title}</h3><small>${s.id===fm()?'<b>Your focus</b> · ':''}${s.sub}. Practices: ${s.m}</small></span><span class="tag ${S.ans[s.id]!==undefined?'done':''}">${S.ans[s.id]!==undefined?'Done':'Start'}</span></button>`).join('')}</div>
+ <div class="nav"><button class="btn ghost" data-go="2">Back</button><button class="btn" data-go="4" ${done()?'':'disabled'}>Reflect</button></div>`;
+ if(st==='reflect')return `<div class="kick">Step 4 of 5 · Check yourself</div><h2>How did it go?</h2>
+ <div class="fb ${score()>=2?'best':'mid'}" role="status"><b>${score()>=2?'Target met':'Not yet'}: ${score()} of 3 dignity moves on the first try.</b><p>${score()>=2?'You are ready to bring these moves to your first shift.':'Go back to the three dignity moves, then reread the feedback for the moments you missed. Each one matches a move.'}</p></div>
+ ${fm()?(()=>{const s=SC.find(x=>x.id===fm()),ok=s.opts[S.first[s.id]].r==='best';return `<div class="card"><b>Your focus: ${esc(goalText())}</b><p style="margin:.3em 0 0">Focus moment, “${s.title}”: ${ok?'you chose the dignity move on the first try.':'not yet. Reread its feedback before your shift.'}</p></div>`})():`<p>Your focus was: <b>${esc(goalText())}</b></p>`}
+ <label class="f">Now, how confident are you talking with families at the table?</label>${rate('post',S.post)}
+ <label class="f" for="hard">What did your focus moment teach you, and which move will be hardest for you on your next shift?</label><textarea id="hard" maxlength="400">${esc(S.hard)}</textarea>
+ <label class="f" for="line">Write the one sentence you’ll say to greet each family.</label><input id="line" type="text" maxlength="140" value="${esc(S.line)}" placeholder="e.g. Hi, welcome in! Anything I can help you find today?">
+ <div class="nav"><button class="btn ghost" data-go="3">Back</button><button class="btn" data-go="5" ${S.post&&S.line.trim()?'':'disabled'}>See my shift card</button></div>`;
+ return `<div class="kick">Step 5 of 5 · Take it with you</div><h2>Your shift card</h2>
+ <p>Your plan for your next shift. Save it and reread it before you go.</p>
+ <div class="shift"><h3>Dignity at the Table</h3><dl>
+ <div><dt>My focus</dt><dd>${esc(goalText())}</dd></div>
+ <div><dt>My greeting</dt><dd>“${esc(S.line.trim())}”</dd></div>
+ <div><dt>Practice</dt><dd>${score()} of 3 dignity moves on the first try ${score()>=2?'(target met)':'(review before your shift)'}</dd></div>
+ ${S.hard.trim()?`<div><dt>Watch out for</dt><dd>${esc(S.hard.trim())}</dd></div>`:''}</dl></div>
+ <div class="cmp"><span>Before</span><span class="m"><i style="width:${S.pre*20}%"></i></span><b>${S.pre}/5</b><span>After</span><span class="m"><i style="width:${S.post*20}%"></i></span><b>${S.post}/5</b></div>
+ ${after()}
+ ${pocket()}
+ <div class="nav"><button class="btn ghost" data-restart>Start over</button><button class="btn" id="copy">Copy to my notes</button></div><p class="note" id="copied" aria-live="polite"></p>`;
+}
+function after(bare){return `${bare?'':'<div class="card">'}<b>After your shift</b><p style="margin:.3em 0">Open this page again and ask yourself:</p><ol class="aq"><li>Did I use my greeting with every family?</li><li>When did I use my focus move, and how did the family respond?</li><li>What will I try differently next time?</li></ol>${bare?'':'</div>'}`}
+const PH=[{k:'es',n:'Spanish',p:[['¡Bienvenido! / ¡Bienvenida!','bee-en-beh-NEE-doh / bee-en-beh-NEE-dah'],['¿Necesita algo más?','neh-seh-SEE-tah AHL-goh MAHS'],['¡Gracias, hasta la próxima!','GRAH-see-ahs, AHS-tah lah PROHK-see-mah']]},
+{k:'zh',n:'Chinese (Mandarin)',p:[['欢迎！','Huānyíng'],['您还需要别的吗？','Nín hái xūyào bié de ma?'],['谢谢，下次见！','Xièxie, xià cì jiàn']]},
+{k:'vi',n:'Vietnamese',p:[['Chào mừng!',''],['Bạn cần gì thêm không?',''],['Cảm ơn, hẹn gặp lại!','']]},
+{k:'tl',n:'Tagalog',p:[['Maligayang pagdating po!',''],['May kailangan pa po ba kayo?',''],['Salamat po, hanggang sa muli!','']]},
+{k:'ar',n:'Arabic',d:'rtl',p:[['أهلاً وسهلاً!','Ahlan wa sahlan'],['هل تحتاج شيئاً آخر؟','Hal tahtaaj shay’an aakhar?'],['شكراً، مع السلامة!','Shukran, ma‘a as-salaama']]},
+{k:'ko',n:'Korean',p:[['환영합니다!','Hwanyeong-hamnida'],['더 필요하신 거 있으세요?','Deo piryo-hasin geo isseuseyo?'],['감사합니다, 다음에 또 뵐게요!','Gamsahamnida, daeume tto boelgeyo']]}];
+const EN=['Welcome!','Do you need anything else?','Thank you, see you next time!'];
+const SWAPC=[['Thank them','“Thanks for letting me know.”'],['Check quietly','Look at the swap shelf, or ask your lead in a low voice.'],['Offer a choice','“We have tuna or beans instead. Which would you like?”'],['If there is no swap','“We’re out today. I’ll let my lead know so we can plan for next time.”']];
+const WORDS=[['“These people” or “the needy”','“Families” or “our neighbors”'],['“Free food day”','“Distribution day”'],['“Do you really need this?”','“Is there anything else you need?”'],['Comments on what someone takes, wears, or drives','Say nothing. It is not our business.']];
+function swapCard(){return `<div class="ph"><h3>Pocket card · Special requests</h3><p class="note" style="margin:0 0 8px">Four steps when a family asks for something different.</p><ol class="steps">${SWAPC.map(s=>`<li><b>${s[0]}</b><span>${s[1]}</span></li>`).join('')}</ol></div>`}
+function wordCard(){return `<div class="ph"><h3>Pocket card · Words that respect</h3><p class="note" style="margin:0 0 8px">What families hear in line matters. Swap these phrases.</p><div class="sw"><div class="h">Instead of</div><div class="h">Say</div>${WORDS.map(w=>`<div class="x">${w[0]}</div><div class="y">${w[1]}</div>`).join('')}</div><p class="note" style="margin:10px 0 0">If a teammate slips, tell them privately: “Families can hear us. Let’s keep it about them.”</p></div>`}
+function pocket(){const f=fm();const P=[['swap','Special requests',swapCard],['joke','Words that respect',wordCard],['lang','Phrase card',phrases]];
+ return `<h3 style="margin-top:20px">Your pocket cards</h3>${P.map(x=>`<details class="pk" ${x[0]===f?'open':''}><summary>${x[1]}${x[0]===f?' · your focus':''}</summary>${x[2]()}</details>`).join('')}`}
+function phrases(){const L=PH.find(x=>x.k===S.lang);return `<div class="ph"><h3>Phrase card</h3><p class="note" style="margin:0 0 8px">Three phrases for the table. A bilingual volunteer is always the best option for questions.</p>
+<div class="chips" role="group" aria-label="Choose a language">${PH.map(x=>`<button type="button" data-lang="${x.k}" aria-pressed="${x.k===S.lang}">${x.n}</button>`).join('')}</div>
+<dl>${L.p.map((q,i)=>`<div><dt>${EN[i]}</dt><dd lang="${L.k}" ${L.d?'dir="rtl"':''}>${q[0]}</dd>${q[1]?`<dd class="pr">${q[1]}</dd>`:''}</div>`).join('')}</dl>
+<p class="note" style="margin:8px 0 0">Not sure which language? Show the “I speak…” card at your table so families can point to theirs.</p></div>`}
+function scen(s){
+ const a=S.ans[s.id];
+ const fb=a!==undefined?s.opts[a]:null;
+ return `<div class="kick">Practice · ${s.title} · ${s.m}</div><h2>What would you do?</h2>
+ <p class="story">${s.story}</p>
+ ${s.opts.map((o,i)=>`<button class="opt ${a===i?'sel':''}" type="button" data-pick="${i}" ${a!==undefined?'disabled':''}><span class="k">${'ABC'[i]}</span><span>${o.t}</span></button>`).join('')}
+ ${fb?`<div class="fb ${fb.r}" role="status"><b>${fb.h}</b><p>${fb.f}</p>${fb.r!=='best'&&S.tries[s.id]>=2?`<p><b>Best move:</b> ${s.opts.find(o=>o.r==='best').t}</p>`:''}</div>`:''}
+ ${fb&&fb.r!=='best'&&S.tries[s.id]<2?`<button class="btn ghost" data-retry style="width:100%">Try this moment again</button>`:''}
+ ${fb?({swap:swapCard,joke:wordCard,lang:phrases})[s.id]():''}
+ <div class="nav"><span></span><button class="btn" data-hub ${fb?'':'disabled'}>Back to moments</button></div>`;
+}
+function copyText(t,m){
+ const ok=()=>{m.textContent='Copied. Paste it into your notes and set a reminder for your next shift.'};
+ const manual=()=>{m.innerHTML='';const ta=document.createElement('textarea');ta.value=t;ta.readOnly=true;ta.setAttribute('aria-label','Your card text');ta.style.marginTop='8px';const tip=document.createElement('p');tip.textContent='Copy is blocked in this browser. The text is selected below, so press Copy on your keyboard or long-press to copy it.';m.append(tip,ta);ta.focus();ta.select()};
+ const legacy=()=>{try{const ta=document.createElement('textarea');ta.value=t;ta.setAttribute('readonly','');ta.style.position='fixed';ta.style.opacity='0';document.body.appendChild(ta);ta.select();const r=document.execCommand('copy');ta.remove();r?ok():manual()}catch(e){manual()}};
+ try{if(navigator.clipboard&&window.isSecureContext){navigator.clipboard.writeText(t).then(ok,legacy)}else legacy()}catch(e){legacy()}
+}
+function render(){
+ if(S.step===5)store.set({goal:goalText(),line:S.line.trim()});
+ app.innerHTML=`<div class="fade">${view()}</div>`;
+ prog.style.width=(S.step/(STEPS.length-1)*100)+'%';
+ time.textContent=S.step===5?'Done':`About ${Math.max(1,6-S.step)} min left`;
+}
+app.addEventListener('click',e=>{
+ const b=e.target.closest('button');if(!b||b.disabled)return;
+ if(b.dataset.go){S.step=+b.dataset.go;S.cur=null;render();window.scrollTo(0,0);return}
+ if(b.dataset.goal){S.goal=b.dataset.goal;render();if(S.goal==='other')document.getElementById('gother').focus();return}
+ if(b.dataset.rate){S[b.dataset.rate]=+b.dataset.v;render();return}
+ if(b.dataset.sc){S.cur=b.dataset.sc;render();window.scrollTo(0,0);return}
+ if(b.dataset.pick){const v=+b.dataset.pick;if(S.first[S.cur]===undefined)S.first[S.cur]=v;S.ans[S.cur]=v;S.tries[S.cur]=(S.tries[S.cur]||0)+1;render();return}
+ if(b.hasAttribute('data-retry')){delete S.ans[S.cur];render();return}
+ if(b.dataset.lang){S.lang=b.dataset.lang;render();const t=app.querySelector('.ph');if(t)t.scrollIntoView({block:'nearest'});return}
+ if(b.hasAttribute('data-hub')){S.cur=null;render();window.scrollTo(0,0);return}
+ if(b.hasAttribute('data-restart')){Object.assign(S,{step:0,goal:'',goalOther:'',pre:0,post:0,ans:{},first:{},tries:{},cur:null,hard:'',line:''});render();return}
+ if(b.id==='copy'){const t=`My Bridge2Care shift card\nFocus: ${goalText()}\nGreeting: "${S.line.trim()}"\nPractice: ${score()} of 3 dignity moves on the first try\n${S.hard.trim()?'Watch out for: '+S.hard.trim()+'\n':''}Confidence: ${S.pre}/5 before, ${S.post}/5 after\n\nAfter your shift, ask yourself:\n1. Did I use my greeting with every family?\n2. When did I use my focus move, and how did the family respond?\n3. What will I try differently next time?`;
+  copyText(t,document.getElementById('copied'));}
+});
+app.addEventListener('input',e=>{
+ const id=e.target.id;
+ if(id==='gother'){S.goalOther=e.target.value;const n=app.querySelector('[data-go="2"]');if(n)n.disabled=!(goalText()&&S.pre)}
+ if(id==='hard')S.hard=e.target.value;
+ if(id==='line'){S.line=e.target.value;const n=app.querySelector('[data-go="5"]');if(n)n.disabled=!(S.post&&S.line.trim())}
+});
+render();
+}
+</script>
+</body></html>
