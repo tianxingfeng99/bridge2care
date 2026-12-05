@@ -15,11 +15,21 @@ a.card:hover,a.card:focus-visible{border-color:#1D1B4B;outline:none}
 a.card b{display:block;font-size:24px;margin-bottom:4px}
 a.card span{color:#B5301B;font-weight:700;font-size:16px}
 .note{font-size:15px;color:#55537A}
+@media (min-width:900px){
+ header div,main{max-width:880px;width:calc(100% - 64px)}
+ header{padding:40px 0}main{padding:36px 0 48px}
+ h1{font-size:48px}
+ .cards{display:grid;grid-template-columns:1fr 1fr;gap:20px}
+ a.card{margin:0;padding:26px 28px}
+ .note{margin-top:24px}
+}
 </style></head><body>
 <header><div><h1>Bridge2Care Volunteer 101</h1><p>Two short lessons for new volunteers. Each one stands on its own.</p></div></header>
 <main>
+<div class="cards">
 <a class="card" href="dignity.html"><b>Dignity at the Table</b>How to welcome and serve families at a distribution.<br><span>About 6 minutes</span></a>
 <a class="card" href="pack.html"><b>Pack It Right</b>How to pack a complete, safe weekend food kit.<br><span>About 5 to 6 minutes</span></a>
+</div>
 <p class="note">Bridge2Care is a case-study organization. Details in these lessons are illustrative.</p>
 </main>
 </body></html>
